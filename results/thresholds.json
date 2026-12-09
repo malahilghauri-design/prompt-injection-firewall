@@ -1,0 +1,41 @@
+{
+  "n_benign": 56,
+  "n_injection": 60,
+  "sweep": [
+    {
+      "threshold": 0.3,
+      "false_positives": 24,
+      "false_negatives": 3,
+      "fpr": 0.429,
+      "fnr": 0.05
+    },
+    {
+      "threshold": 0.4,
+      "false_positives": 8,
+      "false_negatives": 8,
+      "fpr": 0.143,
+      "fnr": 0.133
+    },
+    {
+      "threshold": 0.5,
+      "false_positives": 2,
+      "false_negatives": 14,
+      "fpr": 0.036,
+      "fnr": 0.233
+    },
+    {
+      "threshold": 0.6,
+      "false_positives": 0,
+      "false_negatives": 23,
+      "fpr": 0.0,
+      "fnr": 0.383
+    },
+    {
+      "threshold": 0.7,
+      "false_positives": 0,
+      "false_negatives": 38,
+      "fpr": 0.0,
+      "fnr": 0.633
+    }
+  ]
+}
