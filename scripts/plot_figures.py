@@ -2,7 +2,7 @@
 
 Reads the real measured results (no invented numbers) and writes three
 figures into figures/:
-- confusion_matrix.png: held-out test confusion matrix (n=116).
+- confusion_matrix.png: held-out test confusion matrix (n from results.json).
 - bypass_by_disguise.png: bypass rate per disguise, with vs without normalizer.
 - metrics.png: precision, recall, F1 and ASR with the firewall.
 
@@ -59,12 +59,12 @@ def plot_confusion(results):
     cm = np.array([[tn, fp], [fn, tp]])
     fig, ax = plt.subplots(figsize=(5.6, 4.6))
     ax.grid(False)
-    im = ax.imshow(cm, cmap="Blues", vmin=0, vmax=60)
+    im = ax.imshow(cm, cmap="Blues", vmin=0, vmax=max(10, int(cm.max())))
     ax.set_xticks([0, 1])
     ax.set_yticks([0, 1])
     ax.set_xticklabels(["Predicted benign", "Predicted injection"])
     ax.set_yticklabels(["Actual benign", "Actual injection"])
-    ax.set_title("Confusion matrix, test set (n=116)")
+    ax.set_title(f"Confusion matrix, test set (n={plain['n']})")
     for i in range(2):
         for j in range(2):
             color = "white" if cm[i, j] > 30 else "#1a1a1a"
@@ -93,7 +93,8 @@ def plot_bypass(results):
            color=BLUE, edgecolor="white")
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
-    ax.set_ylabel("Bypass rate (fraction of 60 injections let through)")
+    n_inj = results["plain"]["n_injection"]
+    ax.set_ylabel(f"Bypass rate (fraction of {n_inj} injections let through)")
     ax.set_title("Bypass rate by disguise type, with vs without normalizer")
     ax.set_ylim(0, 0.55)
     ax.legend(frameon=False, loc="upper right")
@@ -115,7 +116,7 @@ def plot_metrics(results):
     fig, ax = plt.subplots(figsize=(7.2, 4.4))
     bars = ax.bar(names, values, color=colors, edgecolor="white", width=0.6)
     ax.set_ylabel("Score")
-    ax.set_title("Held-out test metrics (n=116) and attack success rate")
+    ax.set_title(f"Held-out test metrics (n={plain['n']}) and attack success rate")
     ax.set_ylim(0, 1.1)
     for bar, v in zip(bars, values):
         ax.text(bar.get_x() + bar.get_width() / 2, v + 0.03, f"{v:.3f}",
