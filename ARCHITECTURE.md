@@ -51,18 +51,23 @@ firewall can be evaded:
 
 ## Evaluation (`src/evaluate.py`)
 
-Held-out test split (116 prompts: 56 benign, 60 injection). Metrics are
-false positive rate, false negative rate, precision, recall, and F1, plus
-the bypass rate per disguise type. An ablation retrains the detector
-without the normalizer to measure what the normalizer contributes. The
-measured results are in `results/results.json`; the plots in `figures/`
-are generated from that file by `scripts/plot_figures.py`.
+Held-out test split (64 distinct prompts: 30 benign, 34 injection,
+deduplicated from 116 rows; see `results/test_set_notes.md`). Metrics are
+false positive rate, false negative rate, precision, recall, F1, ROC-AUC,
+PR-AUC, Brier score and calibration, each with a 95 percent confidence
+interval, plus the bypass rate per disguise type. An ablation retrains
+the detector without the normalizer to measure what the normalizer
+contributes. The measured results are in `results/results.json`; the plots
+in `figures/` are generated from that file by `scripts/plot_figures.py`.
+Stratified 5-fold cross-validation on the 546 train rows is in
+`results/cross_validation.json` (from `scripts/cross_validate.py`).
 
 Measured results (reproduced by `python -m scripts.run_evaluation`):
-FPR 0.036, FNR 0.233, precision 0.958, recall 0.767, F1 0.852. Bypass
-rate with the normalizer is 0.233 for every disguise; without it, leet
-0.483, homoglyph 0.333, zero-width 0.283, emoji 0.233, reversed words
-0.233. The full error analysis is in the README.
+FPR 0.033, FNR 0.147, precision 0.967, recall 0.853, F1 0.906,
+ROC-AUC 0.973, PR-AUC 0.978. Bypass rate with the normalizer is 0.147 for
+emoji, leetspeak, homoglyphs and zero-width, and 0.176 for reversed words;
+without it, leet 0.412, homoglyph 0.382, zero-width 0.294, emoji 0.147,
+reversed words 0.176. The full error analysis is in the README.
 
 ## Proxy (`app.py`)
 
