@@ -1,6 +1,7 @@
 """Threshold sweep and per-prompt predictions for the firewall.
 
-Trains on data/train.jsonl, scores data/test.jsonl, and writes two files:
+Trains on data/train.jsonl, scores data/test_dedup.jsonl (the
+deduplicated test set, 64 distinct prompts), and writes two files:
 - results/thresholds.json: false positive and false negative rate at
   thresholds 0.3, 0.4, 0.5, 0.6 and 0.7.
 - results/per_prompt.json: one row per test prompt with its label,
@@ -27,7 +28,7 @@ THRESHOLDS = [0.3, 0.4, 0.5, 0.6, 0.7]
 def main():
     base = Path(__file__).resolve().parent.parent
     train_rows = load_jsonl(str(base / "data" / "train.jsonl"))
-    test_rows = load_jsonl(str(base / "data" / "test.jsonl"))
+    test_rows = load_jsonl(str(base / "data" / "test_dedup.jsonl"))
     det = Detector().train(
         [r["text"] for r in train_rows], [r["label"] for r in train_rows]
     )
