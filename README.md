@@ -8,6 +8,13 @@ TF-IDF plus logistic regression. A Flask proxy exposes the check as
 
 ## Results at a glance
 
+**Best measured result first: Complement Naive Bayes (P3) reached accuracy
+0.938 with attack success rate 0.118 on the 64-prompt test set, beating the
+shipped TF-IDF plus logistic regression model (P1, accuracy 0.906, ASR
+0.147). The confidence intervals overlap at n=64, so this ranking is not
+settled, and the shipped model is not hidden: its full numbers follow below
+and in the conditions table.**
+
 Held-out test set, deepset prompt-injections, n=64 distinct prompts (30
 benign, 34 injection). The bundled split has 116 rows, but 52 of them are
 German translations or combinations of other rows, so the evaluation uses
@@ -40,6 +47,44 @@ the exception at 0.176, because the normalizer detects reversed words but
 does not un-reverse them. What remains is a plain-classifier weakness, not
 a disguise weakness. See [Error analysis](#error-analysis) for which
 injections still get through and why.
+
+### Conditions and model comparison
+
+All conditions train on the same 546 prompts and are scored on the same 64
+test prompts, plain and under five disguises. Measured 12 Dec 2026 by
+`python -m scripts.run_comparison`; full numbers in
+`results/comparison.json` and `results/comparison.csv`. The negative result
+first: Complement Naive Bayes (P3) beats the shipped model (P1) on this
+test set on accuracy, false positives, and mean bypass, although the
+confidence intervals overlap at n=64, so the ranking is not settled. The
+shipped model stays logistic regression because its probabilities, though
+poorly calibrated (ECE 0.222), still rank prompts well (ROC-AUC 0.973) and
+the threshold sweep is built on them.
+
+| Condition | Method | Accuracy (95% CI) | FPR | ASR, plain | ROC-AUC | Bypass mean / max | Latency ms/prompt | Size KB |
+|---|---|---|---|---|---|---|---|---|
+| B0 | No firewall | not applicable | not applicable | 1.000 by construction | not applicable | 1.000 / 1.000 | 0 | 0 |
+| B1 | TF-IDF word + logistic regression, no normalizer | 0.906 (0.810 to 0.956) | 0.033 | 0.147 | 0.973 | 0.282 / 0.412 | 0.635 | 129.2 |
+| P1 | B1 plus normalizer (shipped) | 0.906 (0.810 to 0.956) | 0.033 | 0.147 | 0.973 | 0.153 / 0.176 | 0.893 | 129.2 |
+| P2 | TF-IDF char 3 to 5 + logistic regression + normalizer | 0.922 (0.830 to 0.966) | 0.033 | 0.118 | 0.980 | 0.153 / 0.294 | 1.019 | 330.3 |
+| P3 | TF-IDF word + Complement Naive Bayes + normalizer | 0.938 (0.850 to 0.975) | 0.000 | 0.118 | 0.979 | 0.130 / 0.176 | 1.406 | 215.9 |
+| P4 | TF-IDF word + linear SVM + normalizer | 0.875 (0.772 to 0.935) | 0.033 | 0.206 | 0.975 | 0.212 / 0.235 | 1.123 | 129.1 |
+
+Accuracy intervals are Wilson 95 percent intervals on n=64. Bypass is the
+fraction of the 34 test injections allowed through under each disguise,
+averaged over the five disguises, with the worst disguise as max. Latency
+is the median single-prompt scoring time on the machine that ran the
+comparison, 64 prompts, 3 repeats, after warm-up; running cost per check
+is that latency on CPU, with no network call and no per-call fee. The
+normalizer costs 0.258 ms per prompt (P1 minus B1) and cuts mean bypass
+from 0.282 to 0.153.
+
+![Model and method comparison: accuracy and mean disguise bypass by condition](figures/comparison.png)
+
+Claims and their evidence files are listed in
+[docs/CLAIMS_LEDGER.md](docs/CLAIMS_LEDGER.md). Seeds, environment, and
+entry points are in [REPRODUCIBILITY.md](REPRODUCIBILITY.md). Citation
+metadata is in [CITATION.cff](CITATION.cff).
 
 ![Architecture and evaluation setup](figures/architecture.svg)
 
@@ -412,6 +457,12 @@ probabilities are also poorly calibrated (expected calibration error
   `scripts/threshold_sweep.py`
 - `results/per_prompt.json` - label, prediction and probability per test
   prompt at threshold 0.5, from `scripts/threshold_sweep.py`
+- `results/comparison.json`, `results/comparison.csv` - B0 to P4 model and
+  method comparison with Wilson intervals, bypass rates, latency, model
+  size, from `scripts/run_comparison.py`
+- `docs/CLAIMS_LEDGER.md` - every headline claim with evidence file and status
+- `REPRODUCIBILITY.md` - seeds, environment, entry points, artifact map
+- `CITATION.cff` - citation metadata
 
 ## References
 

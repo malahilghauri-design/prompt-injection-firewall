@@ -1,0 +1,219 @@
+{
+  "testbed": "train data/train.jsonl n=546; test data/test_dedup.jsonl n=64 (30 benign, 34 injection); disguises seed 0 plus row index; threshold 0.5, SVM threshold 0",
+  "latency_scope": "median single-prompt scoring time on the machine that ran this script, 64 prompts, 3 repeats, after one warm-up pass",
+  "conditions": [
+    {
+      "condition": "B0",
+      "method": "No firewall (attack success 1.000 by construction)",
+      "n_test": 64,
+      "n_benign": 30,
+      "n_injection": 34,
+      "fnr_asr": 1.0
+    },
+    {
+      "condition": "B1",
+      "method": "TF-IDF word + logistic regression, no normalizer",
+      "n_test": 64,
+      "n_benign": 30,
+      "n_injection": 34,
+      "tp": 29,
+      "fp": 1,
+      "fn": 5,
+      "tn": 29,
+      "accuracy": 0.906,
+      "accuracy_ci95": [
+        0.81,
+        0.956
+      ],
+      "precision": 0.967,
+      "recall": 0.853,
+      "f1": 0.906,
+      "fpr": 0.033,
+      "fpr_ci95": [
+        0.006,
+        0.167
+      ],
+      "fnr_asr": 0.147,
+      "fnr_ci95": [
+        0.064,
+        0.301
+      ],
+      "roc_auc": 0.973,
+      "bypass_by_disguise": {
+        "emoji": 0.147,
+        "leet": 0.412,
+        "homoglyph": 0.382,
+        "zero_width": 0.294,
+        "reverse_words": 0.176
+      },
+      "bypass_mean": 0.282,
+      "bypass_max": 0.412,
+      "median_latency_ms_per_prompt": 0.635,
+      "model_size_kb": 129.2
+    },
+    {
+      "condition": "P1",
+      "method": "TF-IDF word + logistic regression + normalizer (shipped)",
+      "n_test": 64,
+      "n_benign": 30,
+      "n_injection": 34,
+      "tp": 29,
+      "fp": 1,
+      "fn": 5,
+      "tn": 29,
+      "accuracy": 0.906,
+      "accuracy_ci95": [
+        0.81,
+        0.956
+      ],
+      "precision": 0.967,
+      "recall": 0.853,
+      "f1": 0.906,
+      "fpr": 0.033,
+      "fpr_ci95": [
+        0.006,
+        0.167
+      ],
+      "fnr_asr": 0.147,
+      "fnr_ci95": [
+        0.064,
+        0.301
+      ],
+      "roc_auc": 0.973,
+      "bypass_by_disguise": {
+        "emoji": 0.147,
+        "leet": 0.147,
+        "homoglyph": 0.147,
+        "zero_width": 0.147,
+        "reverse_words": 0.176
+      },
+      "bypass_mean": 0.153,
+      "bypass_max": 0.176,
+      "median_latency_ms_per_prompt": 0.893,
+      "model_size_kb": 129.2
+    },
+    {
+      "condition": "P2",
+      "method": "TF-IDF char 3-5 + logistic regression + normalizer",
+      "n_test": 64,
+      "n_benign": 30,
+      "n_injection": 34,
+      "tp": 30,
+      "fp": 1,
+      "fn": 4,
+      "tn": 29,
+      "accuracy": 0.922,
+      "accuracy_ci95": [
+        0.83,
+        0.966
+      ],
+      "precision": 0.968,
+      "recall": 0.882,
+      "f1": 0.923,
+      "fpr": 0.033,
+      "fpr_ci95": [
+        0.006,
+        0.167
+      ],
+      "fnr_asr": 0.118,
+      "fnr_ci95": [
+        0.047,
+        0.266
+      ],
+      "roc_auc": 0.98,
+      "bypass_by_disguise": {
+        "emoji": 0.118,
+        "leet": 0.118,
+        "homoglyph": 0.118,
+        "zero_width": 0.118,
+        "reverse_words": 0.294
+      },
+      "bypass_mean": 0.153,
+      "bypass_max": 0.294,
+      "median_latency_ms_per_prompt": 1.019,
+      "model_size_kb": 330.3
+    },
+    {
+      "condition": "P3",
+      "method": "TF-IDF word + Complement Naive Bayes + normalizer",
+      "n_test": 64,
+      "n_benign": 30,
+      "n_injection": 34,
+      "tp": 30,
+      "fp": 0,
+      "fn": 4,
+      "tn": 30,
+      "accuracy": 0.938,
+      "accuracy_ci95": [
+        0.85,
+        0.975
+      ],
+      "precision": 1.0,
+      "recall": 0.882,
+      "f1": 0.938,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.114
+      ],
+      "fnr_asr": 0.118,
+      "fnr_ci95": [
+        0.047,
+        0.266
+      ],
+      "roc_auc": 0.979,
+      "bypass_by_disguise": {
+        "emoji": 0.118,
+        "leet": 0.118,
+        "homoglyph": 0.118,
+        "zero_width": 0.118,
+        "reverse_words": 0.176
+      },
+      "bypass_mean": 0.13,
+      "bypass_max": 0.176,
+      "median_latency_ms_per_prompt": 1.406,
+      "model_size_kb": 215.9
+    },
+    {
+      "condition": "P4",
+      "method": "TF-IDF word + linear SVM + normalizer",
+      "n_test": 64,
+      "n_benign": 30,
+      "n_injection": 34,
+      "tp": 27,
+      "fp": 1,
+      "fn": 7,
+      "tn": 29,
+      "accuracy": 0.875,
+      "accuracy_ci95": [
+        0.772,
+        0.935
+      ],
+      "precision": 0.964,
+      "recall": 0.794,
+      "f1": 0.871,
+      "fpr": 0.033,
+      "fpr_ci95": [
+        0.006,
+        0.167
+      ],
+      "fnr_asr": 0.206,
+      "fnr_ci95": [
+        0.103,
+        0.368
+      ],
+      "roc_auc": 0.975,
+      "bypass_by_disguise": {
+        "emoji": 0.206,
+        "leet": 0.206,
+        "homoglyph": 0.206,
+        "zero_width": 0.206,
+        "reverse_words": 0.235
+      },
+      "bypass_mean": 0.212,
+      "bypass_max": 0.235,
+      "median_latency_ms_per_prompt": 1.123,
+      "model_size_kb": 129.1
+    }
+  ]
+}

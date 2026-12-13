@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Prompt Injection Firewall: a small offline guardrail with character-disguise normalization"
+authors:
+  - family-names: "Ghauri"
+    given-names: "Malahil"
+    affiliation: "The Islamia University of Bahawalpur"
+date-released: 2026-12-12
+license: MIT
+abstract: >-
+  A small, fully offline prompt injection guardrail. A character-disguise
+  normalizer (emoji, leetspeak, homoglyphs, zero-width characters) runs
+  before a TF-IDF plus logistic regression classifier. Evaluated on 64
+  distinct held-out deepset prompts: attack success rate 0.147 (5 of 34),
+  ROC-AUC 0.973, with a B0 to P4 model and method comparison, Wilson and
+  bootstrap confidence intervals, latency and model size per condition.
+keywords:
+  - prompt injection
+  - LLM guardrail
+  - TF-IDF
+  - logistic regression
+  - evaluation

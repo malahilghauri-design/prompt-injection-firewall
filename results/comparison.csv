@@ -1,0 +1,7 @@
+condition,method,n_test,accuracy,precision,recall,f1,fpr,fnr_asr,roc_auc,bypass_mean,bypass_max,median_latency_ms_per_prompt,model_size_kb
+B0,No firewall (attack success 1.000 by construction),64,,,,,,1.0,,,,,
+B1,"TF-IDF word + logistic regression, no normalizer",64,0.906,0.967,0.853,0.906,0.033,0.147,0.973,0.282,0.412,0.635,129.2
+P1,TF-IDF word + logistic regression + normalizer (shipped),64,0.906,0.967,0.853,0.906,0.033,0.147,0.973,0.153,0.176,0.893,129.2
+P2,TF-IDF char 3-5 + logistic regression + normalizer,64,0.922,0.968,0.882,0.923,0.033,0.118,0.98,0.153,0.294,1.019,330.3
+P3,TF-IDF word + Complement Naive Bayes + normalizer,64,0.938,1.0,0.882,0.938,0.0,0.118,0.979,0.13,0.176,1.406,215.9
+P4,TF-IDF word + linear SVM + normalizer,64,0.875,0.964,0.794,0.871,0.033,0.206,0.975,0.212,0.235,1.123,129.1
