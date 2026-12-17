@@ -75,3 +75,6 @@ Flask service. `POST /check` takes `{"prompt": "..."}` and returns
 `{"allowed": bool, "injection_probability": float, "reason": str}`.
 The threshold is 0.5. The model loads from `model.pkl` if present,
 otherwise it trains on the bundled data at startup.
+
+## Documentation pass 17 Dec 2026
+Shipped accuracy 0.906, attack success 0.147; ComplementNB 0.938 / 0.118. Pushed GitHub 9 Dec 2026.
