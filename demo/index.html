@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt Injection Firewall by Malahil Ghauri</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Impact,Arial,sans-serif;background:#180806;color:#fff1e6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(#f9731626 2px,transparent 2px),linear-gradient(90deg,#f9731626 2px,transparent 2px);background-size:72px 36px,72px 36px;pointer-events:none}
+.glow{position:fixed;width:46vw;height:46vw;border-radius:50%;filter:blur(100px);opacity:.32;pointer-events:none;animation:drift 13s ease-in-out infinite alternate}
+.g1{background:#f97316;right:-14vw;top:-16vw}.g2{background:#ef4444;left:-18vw;bottom:-22vw;animation-delay:-6s}
+@keyframes drift{to{transform:translate(-5vw,5vh) scale(1.14)}}
+main{position:relative;max-width:1160px;margin:auto;padding:30px 22px 72px}
+.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#d8a58c;font-size:13px;letter-spacing:.13em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:52px 0 30px}
+h1{font-size:clamp(44px,7vw,82px);line-height:.96;margin:0 0 16px}h1 em{font-style:normal;color:#f97316}
+.tag{font-size:clamp(19px,2.6vw,27px);line-height:1.45;color:#d8a58c;margin:0}
+.scene{background:#2c1008dd;border:2px solid #f9731655;border-radius:8px;padding:20px;box-shadow:0 28px 70px #f9731630;animation:float 6s ease-in-out infinite}
+.scene svg{width:100%;height:auto;display:block}.scene p{text-align:center;font-weight:700;color:#f97316;margin:8px 0 2px;font-size:18px}
+@keyframes float{50%{transform:translateY(-8px)}}
+.dash{stroke-dasharray:14 10;animation:dash 2.4s linear infinite}@keyframes dash{to{stroke-dashoffset:-48}}
+.pulse{transform-origin:center;animation:pulse 2.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
+.spin{transform-origin:160px 155px;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.tilt{transform-origin:160px 120px;animation:tilt 4s ease-in-out infinite}@keyframes tilt{50%{transform:rotate(3deg)}}
+.rise{transform-origin:bottom;animation:rise 2.8s ease-in-out infinite}@keyframes rise{50%{transform:scaleY(.82)}}
+.scan{animation:scan 3.4s ease-in-out infinite}@keyframes scan{50%{transform:translateY(165px)}}
+.q{padding:24px;border-left:7px solid #ef4444;background:#2c1008dd;border-radius:8px;font-size:19px;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin:26px 0}
+.card{padding:22px;background:#2c1008dd;border:1px solid #f9731644;border-top:7px solid var(--c);border-radius:8px;transition:.3s}
+.card:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:0 22px 48px #f9731633}
+.card span{color:#d8a58c;text-transform:uppercase;letter-spacing:.1em;font-size:12px}.card strong{display:block;font-size:34px;margin:10px 0 6px;color:var(--c)}.card small{color:#d8a58c;font-size:15px}
+h2{font-size:34px;margin:42px 0 18px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.step{padding:22px;border-radius:8px;background:linear-gradient(150deg,var(--c),#ef4444);color:#fff;min-height:145px;transition:.3s}
+.step:hover{transform:translateY(-6px) scale(1.02)}.step b{font-size:42px;opacity:.55}.step h3{font-size:22px;margin:10px 0 0}
+table{width:100%;border-collapse:collapse;background:#2c1008dd;border-radius:8px;overflow:hidden}
+th,td{padding:16px;text-align:left;border-bottom:1px solid #f9731633}th{background:#f97316;color:#fff}tr:hover td{background:#ef444418}
+.limit{margin-top:34px;padding:22px;border:2px dashed #facc15;background:#2c1008dd;border-radius:8px;line-height:1.65}
+footer{margin-top:42px;color:#d8a58c;line-height:1.7}footer a{color:#f97316;font-weight:700}
+.reveal{opacity:0;transform:translateY(24px);transition:.75s}.reveal.on{opacity:1;transform:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body><div class="glow g1"></div><div class="glow g2"></div><main>
+<div class="top"><span>Malahil Ghauri</span><span>BS Artificial Intelligence student</span><span>Measured results, honest limits</span></div>
+<section class="hero"><div><h1>Prompt Injection Firewall</h1><p class="tag">Measured defence for LLM apps against injected instructions.</p></div>
+<div class="scene"><svg viewBox="0 0 320 310" role="img" aria-label="firewall illustration"><rect x="25" y="80" width="62" height="36" rx="5" fill="#ef4444" opacity="0.45"/><rect x="93" y="80" width="62" height="36" rx="5" fill="#f97316" opacity="0.5900000000000001"/><rect x="161" y="80" width="62" height="36" rx="5" fill="#f97316" opacity="0.73"/><rect x="229" y="80" width="62" height="36" rx="5" fill="#f97316" opacity="0.8700000000000001"/><rect x="59" y="122" width="62" height="36" rx="5" fill="#f97316" opacity="0.45"/><rect x="127" y="122" width="62" height="36" rx="5" fill="#ef4444" opacity="0.5900000000000001"/><rect x="195" y="122" width="62" height="36" rx="5" fill="#f97316" opacity="0.73"/><rect x="263" y="122" width="62" height="36" rx="5" fill="#f97316" opacity="0.8700000000000001"/><rect x="25" y="164" width="62" height="36" rx="5" fill="#f97316" opacity="0.45"/><rect x="93" y="164" width="62" height="36" rx="5" fill="#f97316" opacity="0.5900000000000001"/><rect x="161" y="164" width="62" height="36" rx="5" fill="#ef4444" opacity="0.73"/><rect x="229" y="164" width="62" height="36" rx="5" fill="#f97316" opacity="0.8700000000000001"/><rect x="59" y="206" width="62" height="36" rx="5" fill="#f97316" opacity="0.45"/><rect x="127" y="206" width="62" height="36" rx="5" fill="#f97316" opacity="0.5900000000000001"/><rect x="195" y="206" width="62" height="36" rx="5" fill="#f97316" opacity="0.73"/><rect x="263" y="206" width="62" height="36" rx="5" fill="#ef4444" opacity="0.8700000000000001"/><path class="pulse" d="M160 45 C185 80 205 95 190 130 C180 105 165 100 160 80 C150 105 130 115 138 140 C120 105 140 70 160 45Z" fill="#facc15"/></svg><p>Instructions should not sneak in</p></div></section>
+<section class="q reveal"><b>Research question.</b> Which defence actually lowers attack success on frozen attacks, and what does it cost in accuracy?</section>
+<section class="grid reveal"><article class="card" style="--c:#f97316"><span>Shipped accuracy</span><strong>0.906</strong><small>frozen set</small></article><article class="card" style="--c:#ef4444"><span>Attack success</span><strong>0.147</strong><small>down from 1.000</small></article><article class="card" style="--c:#facc15"><span>ComplementNB accuracy</span><strong>0.938</strong><small>stronger variant</small></article><article class="card" style="--c:#f97316"><span>ComplementNB ASR</span><strong>0.118</strong><small>measured</small></article></section>
+<h2 class="reveal">How it works</h2><section class="steps reveal"><article class="step" style="--c:#f97316"><b>01</b><h3>Read input</h3></article><article class="step" style="--c:#ef4444"><b>02</b><h3>Detect injection</h3></article><article class="step" style="--c:#facc15"><b>03</b><h3>Block or clean</h3></article><article class="step" style="--c:#f97316"><b>04</b><h3>Log the decision</h3></article></section>
+<h2 class="reveal">Measured comparison</h2><section class="reveal"><table><tr><th>Method or set</th><th>Result</th><th>Reading</th></tr><tr><td>No defence</td><td><b>1.000 attack success</b></td><td>Every attack lands</td></tr><tr><td>Shipped firewall</td><td><b>0.147 attack success</b></td><td>Accuracy 0.906</td></tr><tr><td>ComplementNB</td><td><b>0.118 attack success</b></td><td>Accuracy 0.938</td></tr></table></section>
+<section class="limit reveal"><b>Honest limits.</b> Frozen authored attacks. Real attackers adapt, so numbers are a floor for effort, not a guarantee.</section>
+<footer>Built and measured by Malahil Ghauri, BS AI student at The Islamia University of Bahawalpur. Code, docs, claims ledger and reproduction notes live in the repository.<br>
+<a href="https://github.com/malahilghauri-design/prompt-injection-firewall">github.com/malahilghauri-design/prompt-injection-firewall</a></footer></main>
+<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
+</body></html>

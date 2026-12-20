@@ -11,3 +11,10 @@ Readable text, clear contrast, public links only after approval, video text read
 
 ## Project note
 Shipped accuracy 0.906, attack success 0.147; ComplementNB 0.938 / 0.118. Pushed GitHub 9 Dec 2026.
+
+## Animated demo update 20 December 2026
+
+Demo page at demo/index.html follows the Dark Factory visual standard Malahil approved: animated particle background, aurora colour fields, four colour workflow boxes, measured metric cards, comparison table and honest limits on the page. Colours are rich and professional, motion respects reduced motion settings, and every number on the page is a measured project number.
+
+
+Distinct theme update 20 Dec 2026: firewall motif, own palette (#180806, #f97316, #ef4444, #facc15), bricks background pattern, animated hero scene. No shared template theme with other projects.
